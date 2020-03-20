@@ -1,4 +1,6 @@
 <br/><br/>
+![lock_hash_table](https://github.com/jintak0401/DBMS/blob/master/project5/image/lock_hash_table.png?raw=true)
+<br/><br/>
 [1-1] Lock_hash_table <br/><br/>
 초기 디자인에서 lock_hash_table 을 table_id 에 따라 page_num 을 key 로 갖는 unordered_map 을 이용하려 관리하려고 했습니다.<br/>
 그런데 이럴 경우 record 단위로 lock 을 잡기 위해 record 의 key 값으로 해당 페이지가 Lock_hash_table 에 있는지 검사하려니 문제가 있었습니다. <br/>
@@ -25,10 +27,10 @@ Lock_hash_table 에 담는 것은 table_slot_t 라는 구조체입니다. <br/>
 버퍼 풀에 해당하는 래치 한 개와 init_db 할 때 인자로 받은 수만큼의 래치 페이지 래치를 만듭니다. <br/>
 그리고 buffer_page_read 시에 buffer_pool_latch 를 잡고 해당 함수를 빠져 나갈 때 buffer_pool_latch 를 풀어줍니다.<br/>
 buffer_page_latch 는 buffer_page_read시에 잡으며, buffer_page_write를 통해 풀어줍니다. <br/>
-<br/>
+<br/><br/>
 
 ![cycle_detection](https://github.com/jintak0401/DBMS/blob/master/project5/image/cycle_detection.png?raw=true)
-<br/>
+
 [4] cycle_detection <br/><br/>
 제가 cycle_detection을 구현한 방법에는, lock_t 마다 갖고 있는 wait_lock들을 계속 탐색해가면서 추가하려는 lock의 owner와 같은 것이 있는지 검사합니다. <br/>
 wait_lock은 해당 lock이 동일 record에서 해제되기를 기다리는 lock 들을 저장하는 list 입니다. 위의 그림을 예를들어 설명하자면 <br/>
