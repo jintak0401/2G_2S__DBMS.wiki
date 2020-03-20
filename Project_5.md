@@ -27,7 +27,7 @@ Lock_hash_table 에 담는 것은 table_slot_t 라는 구조체입니다. <br/>
 buffer_page_latch 는 buffer_page_read시에 잡으며, buffer_page_write를 통해 풀어줍니다. <br/>
 <br/>
 
-![cycle_detection](./project5/image/cycle_detection.png)
+![cycle_detection](https://github.com/jintak0401/DBMS/blob/master/project5/image/cycle_detection.png?raw=true)
 <br/>
 [4] cycle_detection <br/><br/>
 제가 cycle_detection을 구현한 방법에는, lock_t 마다 갖고 있는 wait_lock들을 계속 탐색해가면서 추가하려는 lock의 owner와 같은 것이 있는지 검사합니다. <br/>
